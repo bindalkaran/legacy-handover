@@ -31,11 +31,12 @@ DATABASE_URL=pglite:./.pglite npx next build
 - Operator email alerts: `lib/notify.ts` (callback, professional application, profile submitted, payment). Off until `SMTP_HOST`, `SMTP_USER`, `SMTP_PASS` are set; `ALERT_TO` defaults to hello@legacyhandover.com.
 
 ## Rules to keep
-- Confidentiality levels L0–L4; default L0. Buyers see documents only up to `deals.buyer_max_level` (2 → 3 after both NDA signatures → 4 when owner grants).
+- Confidentiality levels L0–L4; default L0. Buyers see documents only up to `deals.buyer_max_level` (2 → 3 after both NDA signatures → 4 when owner grants). 0 means the owner revoked access (`setBuyerAccess`); signing the NDA never lifts a revocation. Published listings are PUBLIC on `/acquire` (no sign-in); say so wherever Level 1 is described. Editing a live listing returns it to `pending` for review.
 - Every sensitive action writes `audit_logs` via `audit()`. Analytics via `track()`.
 - Facts supplied vs interpretation stay separated in the report. Valuation disclaimer text is fixed (`VALUE_DISCLAIMER`).
 - No invented content: no sample listings/professionals, fake ratings, testimonials or statistics. The home "How it plays out" items are labelled example scenarios. Photos are AI-generated and the footer says they are illustrative.
 - Operator facts (Bindal Infotech, proprietorship of Karan Bindal, not GST-registered, address, phone, email, Grievance Officer) live only in `lib/company.ts`. Legal pages, receipts, footer and JSON-LD read from it.
+- The sample report and home card come from `lib/sample.ts`, which runs `compute()`; never hand-write sample numbers.
 - FAQ answers (`lib/faq.ts`) are checked against the scoring code; update them when `compute()` or pricing changes.
 - Writing style for any copy: no em dashes, plain human prose.
 
@@ -48,7 +49,7 @@ Planned providers: Firebase Phone Auth for sign-in (`NEXT_PUBLIC_FIREBASE_*`; cl
 `users.role` is the active workspace; `users.roles` holds every role the account has. Check access with `hasRole(user, ...)`. The sign-in tab only changes the active role when the person picked it (or arrived with `?role=`).
 
 ## Open items
-1. Email: hello@legacyhandover.com is received in Zoho Mail Lite (owner to upgrade, then add domain + MX/SPF/DKIM at Spaceship; keep the google-site-verification TXT when adding SPF) and sent through Zoho ZeptoMail (verify domain in ZeptoMail, then set SMTP_HOST=smtp.zeptomail.in, SMTP_PORT=587, SMTP_USER=emailapikey, SMTP_PASS, SMTP_FROM on Vercel).
+1. Email: MX and SPF for legacyhandover.com point to Zoho. Operator alerts are still OFF: verify the domain in ZeptoMail, then set SMTP_HOST=smtp.zeptomail.in, SMTP_PORT=587, SMTP_USER=emailapikey, SMTP_PASS, SMTP_FROM on Vercel. Until then callback requests and profile reviews show only in `/admin`.
 2. Payments are off (`REPORT_FREE`). Razorpay rejected adding legacyhandover.com to the Bindal Infotech account (business-model deviation) and asked for a separate account. To charge again: open a new Razorpay account, set RAZORPAY_KEY_ID/SECRET + RAZORPAY_WEBHOOK_SECRET (webhook `https://legacyhandover.com/api/razorpay/webhook`), set `REPORT_FREE = false`, and update pricing, FAQ, terms, privacy, refund and delivery copy.
 3. Customer notifications (email/WhatsApp) are not built; the UI only promises dashboard updates.
 4. Documents are base64 in Postgres (4 MB cap); move to object storage when data rooms grow.
