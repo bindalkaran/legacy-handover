@@ -2,7 +2,7 @@
 import ConfirmButton from '@/components/ConfirmDialog';
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import { signNda, grantDiligence, setStage, askQuestion, answerQuestion, submitOffer, respondOffer, replyClarification, requestReferral, toggleChecklist, askAssistant, toggleInstalment, addEarnout, setEarnoutProgress, saveFinancing } from '@/app/actions/deal';
+import { signNda, grantDiligence, setBuyerAccess, setStage, askQuestion, answerQuestion, submitOffer, respondOffer, replyClarification, requestReferral, toggleChecklist, askAssistant, toggleInstalment, addEarnout, setEarnoutProgress, saveFinancing } from '@/app/actions/deal';
 import { cyclePermission } from '@/app/actions/owner';
 import { DEAL_STAGES, AI_ASSIST_LABEL, RULES_ASSIST_LABEL } from '@/lib/constants';
 
@@ -26,7 +26,19 @@ export function SignNda({ dealId, label }: { dealId: string; label: string }) {
 
 export function GrantDiligence({ dealId }: { dealId: string }) {
   const { p, run } = useAct();
-  return <ConfirmButton className="btn btn-green btn-sm" disabled={p} message="Grant Level 4 (due diligence) access to this acquirer? Every view and download stays logged and revocable." confirmLabel="Grant access" onConfirm={() => run(() => grantDiligence(dealId))}>Grant Level 4 access</ConfirmButton>;
+  return <ConfirmButton className="btn btn-green btn-sm" disabled={p} message="Grant Level 4 (due diligence) access to this acquirer? Every view and download is logged, and you can revoke access at any time." confirmLabel="Grant access" onConfirm={() => run(() => grantDiligence(dealId))}>Grant Level 4 access</ConfirmButton>;
+}
+
+export function BuyerAccess({ dealId, level }: { dealId: string; level: number }) {
+  const { p, run } = useAct();
+  return (
+    <div className="card row between" style={{ gap: 14, padding: 16 }}>
+      <span className="small">{level === 0 ? 'Access revoked. The acquirer cannot open any document in this workspace.' : `The acquirer can open documents up to Level ${level}.`}</span>
+      {level === 0
+        ? <button className="btn btn-ghost btn-sm" disabled={p} onClick={() => run(() => setBuyerAccess(dealId, true))}>Restore access</button>
+        : <ConfirmButton className="btn btn-ghost btn-sm" disabled={p} danger message="Revoke this acquirer’s access to every document? Files they already downloaded stay with them. You can restore access later." confirmLabel="Revoke access" onConfirm={() => run(() => setBuyerAccess(dealId, false))}>Revoke access</ConfirmButton>}
+    </div>
+  );
 }
 
 export function StagePicker({ dealId, stage }: { dealId: string; stage: number }) {

@@ -145,7 +145,7 @@ export function ListingForm({ listing, defaults }: { listing: any; defaults: { i
   const [ok, setOk] = useState('');
   const [p, start] = useTransition();
   const router = useRouter();
-  const submit = (fd: FormData, s: boolean) => start(async () => { setErr(''); setOk(''); const r = await saveListing(fd, s); if (!r.ok) setErr(r.error || ''); else { setOk(s ? 'Submitted for review ✓ Our team checks every profile before it is visible.' : 'Saved ✓'); router.refresh(); } });
+  const submit = (fd: FormData, s: boolean) => start(async () => { setErr(''); setOk(''); const r = await saveListing(fd, s); if (!r.ok) setErr(r.error || ''); else { setOk(s || ('review' in r && r.review) ? 'Submitted for review ✓ Our team checks every profile before it is visible.' : 'Saved ✓'); router.refresh(); } });
   return (
     <form className="card col gap14" action={(fd) => submit(fd, false)}>
       <div className="row between"><span style={{ fontWeight: 600 }}>Anonymous business profile</span>{listing && <span className="pill p-gold">{listing.status}</span>}</div>

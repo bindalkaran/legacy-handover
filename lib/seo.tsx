@@ -17,7 +17,7 @@ export function siteJsonLd() {
         telephone: COMPANY.phone,
         description: 'Private succession planning for owners of established Indian businesses: a free assessment, a detailed succession report, and a confidential way to meet successors and acquirers.',
         founder: { '@type': 'Person', name: COMPANY.proprietor },
-        parentOrganization: { '@type': 'Organization', name: COMPANY.legalName, address: postal() },
+        parentOrganization: { '@type': 'Organization', name: COMPANY.legalName, url: 'https://bindalinfotech.com', address: postal() },
         address: postal(),
         areaServed: { '@type': 'Country', name: 'India' },
         contactPoint: [{ '@type': 'ContactPoint', contactType: 'customer support', email: COMPANY.email, telephone: COMPANY.phone, areaServed: 'IN' }]

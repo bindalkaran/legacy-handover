@@ -23,7 +23,7 @@ export async function signNda(dealId: string) {
   const d = await one(`UPDATE deals SET ${col} = now(), updated_at = now() WHERE id = $1 RETURNING *`, [dealId]);
   await audit({ actorId: u.id, businessId: deal.business_id, dealId, action: `${label(side)} signed the mutual NDA (electronic acceptance)`, kind: 'NDA' });
   if (ndaDone(d)) {
-    await q(`UPDATE deals SET stage = GREATEST(stage, 4), buyer_max_level = GREATEST(buyer_max_level, 3) WHERE id = $1`, [dealId]);
+    await q(`UPDATE deals SET stage = GREATEST(stage, 4), buyer_max_level = CASE WHEN buyer_max_level = 0 THEN 0 ELSE GREATEST(buyer_max_level, 3) END WHERE id = $1`, [dealId]);
     await audit({ actorId: u.id, businessId: deal.business_id, dealId, action: 'Mutual NDA executed · Level 3 unlocked', kind: 'NDA' });
     await track('nda_signed', u.id);
   } else await track('nda_sent', u.id);
@@ -36,6 +36,17 @@ export async function grantDiligence(dealId: string) {
   if (side !== 'owner' || !ndaDone(deal)) return { ok: false };
   await q(`UPDATE deals SET buyer_max_level = 4, stage = GREATEST(stage, 6), updated_at = now() WHERE id = $1`, [dealId]);
   await audit({ actorId: u.id, businessId: deal.business_id, dealId, action: 'Owner granted Level 4 (due diligence) access', kind: 'Permission' });
+  done(dealId);
+  return { ok: true };
+}
+
+/** Level 0 means the owner has revoked the acquirer's document access; restoring returns to the level the NDA state allows. */
+export async function setBuyerAccess(dealId: string, allow: boolean) {
+  const { u, deal, side } = await ctx(dealId);
+  if (side !== 'owner') return { ok: false };
+  const level = allow ? (ndaDone(deal) ? 3 : 2) : 0;
+  await q(`UPDATE deals SET buyer_max_level = $2, updated_at = now() WHERE id = $1`, [dealId, level]);
+  await audit({ actorId: u.id, businessId: deal.business_id, dealId, action: allow ? `Owner restored the acquirer’s document access (Level ${level})` : 'Owner revoked the acquirer’s document access', kind: 'Permission' });
   done(dealId);
   return { ok: true };
 }

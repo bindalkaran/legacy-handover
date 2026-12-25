@@ -5,8 +5,8 @@ import { ContactBlock } from '@/components/LegalPage';
 import { COMPANY } from '@/lib/company';
 
 export const metadata = {
-  title: 'Contact',
-  description: 'Contact Legacy Handover, operated by Bindal Infotech, Jaipur. Email hello@legacyhandover.com, call +91 96363 69360, or request a private call.',
+  title: { absolute: 'Contact Legacy Handover' },
+  description: 'Email hello@legacyhandover.com, call +91 96363 69360 or request a private call. Legacy Handover is operated by Bindal Infotech, Jaipur.',
   alternates: { canonical: '/contact' }
 };
 

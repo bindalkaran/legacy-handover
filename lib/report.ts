@@ -31,8 +31,9 @@ export function strongest(s: StoredScore, n = 3) {
   return [...s.components].sort((x, y) => y.s - x.s).slice(0, n);
 }
 
-export function headline(t: number) {
-  return t >= 70 ? 'Your business looks transferable. The next step is making it independent of you.'
+export function headline(t: number, independence = 0) {
+  return t >= 70 && independence >= 70 ? 'Your business looks transferable, and it already runs well without you.'
+    : t >= 70 ? 'Your business looks transferable. The next step is making it independent of you.'
     : t >= 55 ? 'A solid foundation, with clear work to do before a smooth handover.'
     : 'There’s meaningful preparation ahead, and time to do it well.';
 }
@@ -50,13 +51,14 @@ export function paths(s: StoredScore) {
   const t = s.transferability;
   const mg = a.managers ?? 1, sl = a.secondLine ?? 1;
   const hasSucc = a.hasSucc;
+  const family = hasSucc !== 2 && a.succWho === 0;
   const list = [
     { t: 'Prepare first', lvl: t < 70 ? 2 : 1, why: t < 70 ? 'Improving independence and records now will widen every other option and likely raise value.' : 'Your fundamentals are solid; targeted preparation still adds value.' },
-    { t: 'Family succession', lvl: hasSucc === 2 ? 0 : a.succWho === 0 ? 2 : 1, why: a.succWho === 0 ? 'A family successor is identified. Readiness depends on structured preparation and role clarity.' : 'No family successor confirmed yet; worth an open conversation before ruling it out.' },
+    { t: 'Family succession', lvl: hasSucc === 2 ? 0 : family ? 2 : 1, why: family ? 'A family successor is identified. Readiness depends on structured preparation and role clarity.' : 'No family successor confirmed yet; worth an open conversation before ruling it out.' },
     { t: 'Management buyout', lvl: mg >= 2 && sl >= 1 ? 2 : mg >= 1 ? 1 : 0, why: mg >= 2 ? 'You have decision-makers who could lead. Financing and structure would be the key questions.' : 'A thin management layer makes this harder today; building it is the first step.' },
     { t: 'External entrepreneur', lvl: t >= 65 ? 2 : t >= 50 ? 1 : 0, why: 'Individual acquirers look for transferable, well-documented businesses with steady cash flow.' },
     { t: 'Strategic acquisition', lvl: (a.revenue ?? 1) >= 2 && t >= 60 ? 2 : 1, why: 'Larger companies may value your customers, geography or capabilities beyond the financials.' },
-    { t: 'Gradual retirement', lvl: (a.future ?? 1) >= 1 ? 2 : 1, why: 'You indicated you’d like to stay involved in some form; a phased handover can protect continuity.' },
+    { t: 'Gradual retirement', lvl: (a.future ?? 1) >= 1 ? 2 : 1, why: a.future === 0 ? 'You would prefer to step away fully, so this fits only if a short phased exit is acceptable.' : a.future === undefined || a.future < 0 ? 'A phased handover can protect continuity if you are open to staying involved for a while.' : 'You indicated you’d like to stay involved in some form; a phased handover can protect continuity.' },
     { t: 'Partial sale', lvl: a.exitType === 1 ? 2 : 1, why: 'Selling a stake can bring in capital or a partner while you remain an owner.' },
     { t: 'Employee ownership', lvl: (a.retention ?? 1) >= 2 && (a.employees ?? 1) >= 2 ? 1 : 0, why: 'Long-tenured teams sometimes suit this, though it needs careful structuring in India.' },
     { t: 'Merger', lvl: (a.revenue ?? 1) >= 2 ? 1 : 0, why: 'Combining with a peer can create scale and a shared succession, but needs aligned owners.' },
@@ -97,11 +99,11 @@ type TaskDef = { key: string; title: string; category: string; component: string
 
 export const TASK_LIBRARY: TaskDef[] = [
   { key: 'cust-doc', title: 'Document your top 10 customer relationships', category: 'Owner Dependency', component: 'Owner independence', effort: '3 hrs', impact: 4, why: 'Buyers and successors need to see relationships can transfer beyond you.', criteria: 'Contact, history, terms and relationship owner recorded for each.', assignee: 'You', days: 14 },
-  { key: 'second-ops', title: 'Name a second-in-command for operations', category: 'Management', component: 'Management depth', effort: '2 weeks', impact: 5, why: 'The single biggest lever on Business Independence.', criteria: 'Role, authority limits and deputy announced to the team.', assignee: 'You', days: 30 },
+  { key: 'second-ops', title: 'Name a second-in-command for operations', category: 'Management', component: 'Management depth', effort: '2 weeks', impact: 5, why: 'Management depth counts towards all three of your scores.', criteria: 'Role, authority limits and deputy announced to the team.', assignee: 'You', days: 30 },
   { key: 'audited-fin', title: 'Collect 3 years of audited financials', category: 'Financial Readiness', component: 'Financial quality', effort: '1 day', impact: 3, why: 'Every valuation and diligence process starts here.', criteria: 'P&L, balance sheet and audit reports uploaded to My documents.', assignee: 'Your CA', days: 21 },
   { key: 'sop-o2d', title: 'Write SOPs for order-to-delivery', category: 'Operations', component: 'Operations', effort: '1 week', impact: 3, why: 'Documented processes survive a change of leadership.', criteria: 'SOP reviewed and used by the team for 30 days.', assignee: 'Operations lead', days: 45 },
   { key: 'bank-handover', title: 'Hand over banking relationship to finance head', category: 'Owner Dependency', component: 'Owner independence', effort: '1 month', impact: 3, why: 'Banks are often tied personally to the owner.', criteria: 'Finance head is authorised signatory and primary contact.', assignee: 'You', days: 60 },
-  { key: 'cust-conc', title: 'Reduce top customer below 25% of revenue', category: 'Customer Concentration', component: 'Customer concentration', effort: '6–12 months', impact: 4, why: 'Concentration is a leading cause of lower offers.', criteria: 'Top customer under 25% for two consecutive quarters.', assignee: 'Sales lead', days: 270 },
+  { key: 'cust-conc', title: 'Reduce top customer below 25% of revenue', category: 'Customer Concentration', component: 'Customer concentration', effort: '6–12 months', impact: 4, why: 'Buyers and lenders treat one dominant customer as a risk.', criteria: 'Top customer under 25% for two consecutive quarters.', assignee: 'Sales lead', days: 270 },
   { key: 'sha', title: 'Draft a shareholder agreement', category: 'Legal', component: 'Legal readiness', effort: '3 weeks', impact: 2, why: 'Clarifies what happens to ownership on transfer.', criteria: 'Agreement signed by all shareholders.', assignee: 'Lawyer', days: 75 },
   { key: 'trademark', title: 'Register your trademark', category: 'Legal', component: 'Legal readiness', effort: '2 hrs', impact: 1, why: 'Brand ownership should be clean and transferable.', criteria: 'Application filed with the registry.', assignee: 'Lawyer', days: 90 },
   { key: 'gst-rec', title: 'Reconcile GST filings with books', category: 'Financial Readiness', component: 'Documentation', effort: '2 days', impact: 1, why: 'Mismatches are a common diligence red flag.', criteria: 'Reconciliation signed off by CA.', assignee: 'Your CA', days: 60 },

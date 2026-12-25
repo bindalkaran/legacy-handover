@@ -4,8 +4,8 @@ import SiteFooter from '@/components/SiteFooter';
 import { COMPANY, ADDRESS_LINE } from '@/lib/company';
 
 export const metadata = {
-  title: 'About',
-  description: 'Legacy Handover helps owners of established Indian businesses plan succession privately: a free assessment, a detailed report and a confidential way to meet successors and acquirers. Operated by Bindal Infotech, Jaipur.',
+  title: { absolute: 'About Legacy Handover, operated by Bindal Infotech' },
+  description: 'Who runs Legacy Handover, what the free succession assessment does, what it is not, and how the service makes money. Operated by Bindal Infotech, Jaipur.',
   alternates: { canonical: '/about' }
 };
 
@@ -22,9 +22,9 @@ export default function About() {
         <P>{COMPANY.brand} is for owners of established Indian businesses, typically ten years or older with ₹1 to 25 crore in revenue, who want to know what happens to the business when they step back. It starts with a private, free assessment and stays private: nothing about your business is visible to anyone until you choose.</P>
 
         <H>What it does</H>
-        <P>About 40 questions produce three scores: <b>Transferability</b> (could the business run under a new owner), <b>Succession Readiness</b> (how prepared you and the business are for a transition) and <b>Business Independence</b> (how well it runs without you). Scores are calculated by fixed, versioned rules, and every score shows its components and weights.</P>
+        <P>About 40 questions produce three scores: <b>Transferability</b> (could the business run under a new owner), <b>Succession Readiness</b> (how prepared you and the business are for a transition) and <b>Business Independence</b> (how well it runs without you). Scores are calculated by fixed, versioned rules, and your report shows how each score is weighted.</P>
         <P>The free Detailed Report compares ten paths: preparing first, family succession, management buyout, an external entrepreneur, strategic acquisition, gradual retirement, partial sale, employee ownership, merger and orderly closure. It also gives an indicative value range with the factors behind it, and a prioritised readiness plan you can share with your CA.</P>
-        <P>Owners who want to explore a transaction can publish an anonymous profile. Our team reviews every acquirer, owners approve every request, both sides accept an NDA before details are shared, and every view and download is logged.</P>
+        <P>Owners who want to explore a transaction can publish an anonymous profile. Our team reviews each profile before it is published. Owners see how far each acquirer has been verified and approve every request, both sides accept an NDA before sensitive details are shared, and every document view and download is logged.</P>
 
         <H>What it is not</H>
         <P>We are not a listing site, a broker or a registered valuer. Selling is one of ten outcomes and is never the default. Indicative values are estimates, not formal valuations. We work alongside your CA, lawyer and other advisors rather than replacing them; see our <Link className="link-u" href="/terms">terms</Link>.</P>

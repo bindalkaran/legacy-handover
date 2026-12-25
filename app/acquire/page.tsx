@@ -2,7 +2,7 @@ import { q, config } from '@/lib/db';
 import { currentUser } from '@/lib/auth';
 import AcquireClient from './AcquireClient';
 
-export const metadata = { title: 'Acquire an established Indian business', description: 'Confidential profiles of established Indian businesses whose owners are planning succession. Profiles are reviewed, owners approve every request, and details unlock under NDA.', alternates: { canonical: '/acquire' } };
+export const metadata = { title: 'Buy an established business in India', description: 'Anonymous, reviewed profiles of Indian businesses whose owners are planning succession. Owners approve each request; details open under NDA.', alternates: { canonical: '/acquire' } };
 export const dynamic = 'force-dynamic';
 
 export default async function Acquire() {

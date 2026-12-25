@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import SiteHeader from '@/components/SiteHeader';
 import Photo from '@/components/Photo';
 import SiteFooter from '@/components/SiteFooter';
-import { GUIDES, GUIDE_AUTHOR, GUIDE_PUBLISHED } from '@/lib/guides';
+import { GUIDES, GUIDE_AUTHOR, GUIDE_PUBLISHED, GUIDE_UPDATED } from '@/lib/guides';
 import { COMPANY } from '@/lib/company';
 import { breadcrumbJsonLd, faqJsonLd, JsonLd } from '@/lib/seo';
 
@@ -13,7 +13,7 @@ export function generateStaticParams() { return GUIDES.map((g) => ({ slug: g.slu
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const g = GUIDES.find((x) => x.slug === slug);
-  return g ? { title: g.title, description: g.intro, alternates: { canonical: '/guides/' + g.slug }, authors: [{ name: GUIDE_AUTHOR }], openGraph: { type: 'article', title: g.title, description: g.intro, images: [{ url: g.img }], publishedTime: GUIDE_PUBLISHED, authors: [GUIDE_AUTHOR] } } : {};
+  return g ? { title: g.seoTitle, description: g.seoDesc, alternates: { canonical: '/guides/' + g.slug }, authors: [{ name: GUIDE_AUTHOR }], openGraph: { type: 'article', url: '/guides/' + g.slug, siteName: COMPANY.brand, locale: 'en_IN', title: g.seoTitle, description: g.seoDesc, images: [{ url: g.img }], publishedTime: GUIDE_PUBLISHED, modifiedTime: GUIDE_UPDATED, authors: [GUIDE_AUTHOR] } } : {};
 }
 
 export default async function GuidePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -22,7 +22,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
   if (!g) notFound();
   return (
     <div style={{ minHeight: '100vh' }}>
-      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Article', headline: g.title, description: g.intro, image: COMPANY.site + g.img, datePublished: GUIDE_PUBLISHED, dateModified: GUIDE_PUBLISHED, inLanguage: 'en-IN', author: { '@type': 'Person', name: GUIDE_AUTHOR }, publisher: { '@id': COMPANY.site + '/#organization' }, mainEntityOfPage: COMPANY.site + '/guides/' + g.slug }} />
+      <JsonLd data={{ '@context': 'https://schema.org', '@type': 'Article', headline: g.seoTitle, description: g.seoDesc, image: COMPANY.site + g.img, datePublished: GUIDE_PUBLISHED, dateModified: GUIDE_UPDATED, inLanguage: 'en-IN', author: { '@type': 'Person', name: GUIDE_AUTHOR, url: COMPANY.site + '/about' }, publisher: { '@id': COMPANY.site + '/#organization' }, mainEntityOfPage: COMPANY.site + '/guides/' + g.slug }} />
       <JsonLd data={breadcrumbJsonLd([['Home', '/'], ['Guides', '/guides'], [g.title, '/guides/' + g.slug]])} />
       <JsonLd data={faqJsonLd(g.faqs.map(([q, a]) => ({ q, a })))} />
       <SiteHeader active="Guides" />
@@ -37,7 +37,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <span className="eyebrow">Guide · {g.read}</span>
             <h1 className="h1" style={{ fontSize: 'clamp(38px,4.8vw,64px)' }}>{g.title}</h1>
             <p className="t2" style={{ margin: 0, fontSize: 18, lineHeight: 1.6, maxWidth: 560 }}>{g.intro}</p>
-            <span className="small muted">By {GUIDE_AUTHOR}, founder of {COMPANY.brand} · 5 October 2026</span>
+            <span className="small muted">By {GUIDE_AUTHOR}, founder of {COMPANY.brand} · Updated 25 December 2026</span>
           </div>
           <Photo src={g.img} priority caption={g.ph} style={{ minHeight: 380 }} />
         </section>

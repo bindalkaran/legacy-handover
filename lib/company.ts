@@ -3,13 +3,14 @@
 // Sources: Bindal Infotech's published privacy/terms/refund pages (address, phone,
 // jurisdiction); owner confirmation on 2026-10-05 (proprietorship, not GST-registered,
 // Karan Bindal as founder and Grievance Officer, hello@legacyhandover.com).
+// PIN: India Post lists Ashok Nagar, Jaipur under 302001; the older site's 302007 has no post office.
 export const COMPANY = {
   brand: 'Legacy Handover',
   legalName: 'Bindal Infotech',
   entity: 'Sole proprietorship of Karan Bindal',
   proprietor: 'Karan Bindal',
   gstRegistered: false,
-  address: { line1: '305A, Shyam Anukampa', line2: 'C Scheme, Ashok Nagar', city: 'Jaipur', state: 'Rajasthan', pin: '302007', country: 'India' },
+  address: { line1: '305A, Shyam Anukampa', line2: 'C Scheme, Ashok Nagar', city: 'Jaipur', state: 'Rajasthan', pin: '302001', country: 'India' },
   email: 'hello@legacyhandover.com',
   phone: '+91 96363 69360',
   phoneHref: 'tel:+919636369360',
@@ -19,7 +20,7 @@ export const COMPANY = {
 } as const;
 
 export const ADDRESS_LINE = `${COMPANY.address.line1}, ${COMPANY.address.line2}, ${COMPANY.address.city}, ${COMPANY.address.state} ${COMPANY.address.pin}, ${COMPANY.address.country}`;
-export const POLICY_UPDATED = '5 October 2026';
+export const POLICY_UPDATED = '25 December 2026';
 
 // The Detailed Report is free, so the website takes no payments and needs no gateway. Do not show a
 // struck-through or "regular" price or a deadline unless the report has actually been sold at that price

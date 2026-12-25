@@ -22,7 +22,7 @@ export default function ProsClient({ pros, signedIn, invited }: { pros: any[]; s
       </div>
       {pros.length === 0 && (
         <div className="card col gap10" style={{ maxWidth: 720 }}>
-          <span className="serif" style={{ fontSize: 24 }}>The directory opens with verified professionals.</span>
+          <h2 className="serif" style={{ fontSize: 24, fontWeight: 400, margin: 0 }}>The directory opens with verified professionals.</h2>
           <span className="t2" style={{ fontSize: 15.5, lineHeight: 1.6 }}>We list CAs, lawyers, valuers and lenders only after checking their registration and practice, so the directory is empty at launch. You can already invite your own CA or lawyer from your dashboard. If you advise owner-led businesses, apply below.</span>
         </div>
       )}
@@ -58,7 +58,7 @@ export default function ProsClient({ pros, signedIn, invited }: { pros: any[]; s
       </div>
       </>}
       <div id="join" className="panel-green grid g-auto-380" style={{ padding: 32, gap: 24, alignItems: 'center' }}>
-        <div className="col gap6"><span className="serif" style={{ fontSize: 26 }}>Are you a CA, lawyer or valuer?</span><span style={{ fontSize: 14.5, color: 'var(--on-green)' }}>Join the network to manage client succession readiness and receive referrals. We verify every firm before listing.</span></div>
+        <div className="col gap6"><h2 className="serif" style={{ fontSize: 26, fontWeight: 400, margin: 0 }}>Are you a CA, lawyer or valuer?</h2><span style={{ fontSize: 14.5, color: 'var(--on-green)' }}>Join the network to manage client succession readiness and receive referrals. We verify every firm before listing.</span></div>
         {state?.ok ? <span style={{ fontSize: 15 }}>Application received ✓ We&rsquo;ll be in touch to verify your firm.</span> : (
           <form action={action} className="grid g-auto-160" style={{ gap: 8 }}>
             <input name="name" required placeholder="Your name" className="input" />

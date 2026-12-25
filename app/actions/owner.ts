@@ -139,20 +139,23 @@ export async function saveListing(fd: FormData, submit: boolean) {
   if (needsLevel) submit = false;
   const score = await one(`SELECT transferability FROM scores WHERE business_id = $1 ORDER BY created_at DESC LIMIT 1`, [b.id]);
   const tb = score ? (score.transferability >= 75 ? 'Strong' : score.transferability >= 55 ? 'Developing' : 'Early') : 'Not assessed';
+  // Editing a live profile sends it back for review, so nothing unreviewed is ever public.
+  const live = !!(await one(`SELECT 1 FROM listings WHERE business_id = $1 AND status = 'published'`, [b.id]));
+  if (live) submit = true;
   const status = submit ? 'pending' : 'draft';
   await q(`INSERT INTO listings (business_id, industry, title, description, revenue_band, location, years, transferability_band, deal_note, verification, open_international, status)
     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12)
     ON CONFLICT (business_id) DO UPDATE SET industry = EXCLUDED.industry, title = EXCLUDED.title, description = EXCLUDED.description, revenue_band = EXCLUDED.revenue_band, location = EXCLUDED.location, years = EXCLUDED.years, transferability_band = EXCLUDED.transferability_band, deal_note = EXCLUDED.deal_note, open_international = EXCLUDED.open_international,
-      status = CASE WHEN listings.status = 'published' AND NOT $13 THEN 'published' ELSE EXCLUDED.status END, updated_at = now()`,
-    [b.id, fields.industry, fields.title, fields.description, b.revenue_band, fields.location, fields.years, tb, fields.deal_note, b.verification, fields.intl, status, submit]);
+      status = EXCLUDED.status, updated_at = now()`,
+    [b.id, fields.industry, fields.title, fields.description, b.revenue_band, fields.location, fields.years, tb, fields.deal_note, b.verification, fields.intl, status]);
   await audit({ actorId: u.id, businessId: b.id, action: submit ? 'Anonymous profile submitted for review' : 'Anonymous profile saved', kind: 'Profile' });
   if (submit) {
     await track('business_profile_started', u.id);
     await alertOperator('Anonymous profile submitted for review', [`Title: ${fields.title}`, `Industry: ${fields.industry}`, `Location: ${fields.location}`]);
   }
-  revalidatePath('/dashboard');
+  revalidatePath('/dashboard'); revalidatePath('/acquire');
   if (needsLevel) return { ok: false, error: 'Saved as a draft. Move your visibility to Level 1 (Anonymous) in Privacy & sharing, then submit for review.' };
-  return { ok: true };
+  return { ok: true, review: submit };
 }
 
 export async function withdrawListing() {

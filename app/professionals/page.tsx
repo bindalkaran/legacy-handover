@@ -1,9 +1,10 @@
 import { q, config } from '@/lib/db';
 import { currentUser, hasRole } from '@/lib/auth';
 import SiteHeader from '@/components/SiteHeader';
+import SiteFooter from '@/components/SiteFooter';
 import ProsClient from './ProsClient';
 
-export const metadata = { title: 'Professional directory', description: 'Chartered accountants, lawyers, valuers and other professionals who help owner-led Indian businesses with succession and transfers. Professionals can apply to be listed.', alternates: { canonical: '/professionals' } };
+export const metadata = { title: 'Business succession professionals in India', description: 'CAs, lawyers, valuers and lenders who help Indian businesses with succession and transfers. Listed only after verification. Professionals can apply.', alternates: { canonical: '/professionals' } };
 export const dynamic = 'force-dynamic';
 
 export default async function Professionals() {
@@ -15,6 +16,7 @@ export default async function Professionals() {
     <div style={{ minHeight: '100vh' }}>
       <SiteHeader active="Professionals" />
       <ProsClient pros={pros.map((p) => ({ ...p, contact: undefined, invitable: !!p.contact }))} signedIn={hasRole(user, 'owner')} invited={invited} />
+      <SiteFooter />
     </div>
   );
 }

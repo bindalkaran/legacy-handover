@@ -7,8 +7,8 @@ import { GUIDES } from '@/lib/guides';
 import { breadcrumbJsonLd, JsonLd } from '@/lib/seo';
 
 export const metadata = {
-  title: 'Succession guides for Indian business owners',
-  description: 'Plain-language guides on family business succession, management buyouts, business valuation and preparing to step back, written for owners of established Indian businesses.',
+  title: 'Business succession guides for Indian owners',
+  description: 'Plain-language guides for Indian business owners on family succession, management buyouts, business valuation and preparing to step back.',
   alternates: { canonical: '/guides' }
 };
 
@@ -29,7 +29,7 @@ export default function Guides() {
             <Link key={g.slug} href={'/guides/' + g.slug} className="col gap12">
               <Photo src={g.img} caption={g.ph} sizes="(max-width: 760px) 100vw, 25vw" style={{ aspectRatio: '4/3' }} />
               <span className="eyebrow">{g.read}</span>
-              <span className="serif" style={{ fontSize: 24, lineHeight: 1.2 }}>{g.title}</span>
+              <h2 className="serif" style={{ fontSize: 24, fontWeight: 400, lineHeight: 1.2, margin: 0 }}>{g.title}</h2>
               <span className="t2" style={{ fontSize: 15, lineHeight: 1.55 }}>{g.intro}</span>
             </Link>
           ))}

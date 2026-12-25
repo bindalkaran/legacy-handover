@@ -2,7 +2,7 @@ import type { MetadataRoute } from 'next';
 import { GUIDES } from '@/lib/guides';
 import { COMPANY } from '@/lib/company';
 
-const UPDATED = new Date('2026-10-05');
+const UPDATED = new Date('2026-12-25');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = process.env.NEXT_PUBLIC_SITE_URL || COMPANY.site;

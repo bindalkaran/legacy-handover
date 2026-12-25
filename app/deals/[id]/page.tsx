@@ -7,7 +7,7 @@ import { loadDeal, loadDealForAdmin, dealHealth, ndaDone, nextStep, HEALTH_PILL,
 import { DEAL_STAGES, DOC_CATEGORIES, CLOSING_ITEMS, TRANSITION_PHASES, TRANSITION_KEYS, HANDOVER_CATS, LENDERS, SELLER_INSTALMENTS, AI_OBS_LABEL, RULES_OBS_LABEL } from '@/lib/constants';
 import Wordmark from '@/components/Wordmark';
 import { DocUpload } from '@/components/owner/OwnerClient';
-import { SignNda, GrantDiligence, StagePicker, PermButton, AskForm, AnswerForm, Assistant, OfferActions, ClarifyReply, OfferForm, ReferralButton, CheckItem, Instalments, EarnoutForm, EarnoutProgress, FinancingFields } from '@/components/deal/DealClient';
+import { SignNda, GrantDiligence, BuyerAccess, StagePicker, PermButton, AskForm, AnswerForm, Assistant, OfferActions, ClarifyReply, OfferForm, ReferralButton, CheckItem, Instalments, EarnoutForm, EarnoutProgress, FinancingFields } from '@/components/deal/DealClient';
 
 export const metadata = { title: 'Deal workspace', robots: { index: false } };
 export const dynamic = 'force-dynamic';
@@ -33,7 +33,7 @@ export default async function DealPage({ params, searchParams }: { params: Promi
   const buyer = await one(`SELECT u.name, u.city, bp.* FROM users u LEFT JOIN buyer_profiles bp ON bp.user_id = u.id WHERE u.id = $1`, [d.buyer_id]);
   const owner = await one(`SELECT name FROM users WHERE id = $1`, [d.owner_id]);
   const title = seller ? (d.biz_name || 'Your business') : nda ? (d.biz_name || d.listing_title) : (d.listing_title || 'Confidential business');
-  const counterpart = seller ? `With acquirer · ${buyer?.name || buyer?.buyer_type || 'Verified acquirer'}` : nda ? 'Business · identity shared under NDA' : 'Business · identity revealed after NDA';
+  const counterpart = seller ? `With acquirer · ${buyer?.name || buyer?.buyer_type || 'Acquirer'}` : nda ? 'Business · identity shared under NDA' : 'Business · identity revealed after NDA';
   const backHref = side === 'owner' ? '/dashboard?view=opportunities' : side === 'buyer' ? '/acquirer?view=deals' : side === 'admin' ? '/admin?tab=deals' : '/advisor';
   const scoreRow = await one(`SELECT transferability, value_low, value_high, labels, score_version FROM scores WHERE business_id = $1 ORDER BY created_at DESC LIMIT 1`, [d.business_id]);
 
@@ -127,7 +127,7 @@ async function PartiesTab({ d, buyer, owner, nda, side }: any) {
   const rows: [string, string, string, string][] = [
     ['Owner', side === 'buyer' && !nda ? 'Owner (identity after NDA)' : owner?.name || 'Owner', 'Founder / shareholder', 'Full'],
     ...advisors.map((a: any) => ['Owner side', side === 'buyer' && !nda ? 'Advisor' : a.name || a.invited_contact, a.firm || 'Advisor', 'Scores, tasks, documents (view)'] as [string, string, string, string]),
-    ['Acquirer', buyer?.name || buyer?.buyer_type || 'Verified acquirer', `${buyer?.buyer_type || 'Acquirer'} · ${['Registered', 'Profile complete', 'Identity verified', 'Financially verified', 'Qualified'][buyer?.verification_stage ?? 1]}`, `Level ${d.buyer_max_level}${d.buyer_max_level >= 4 ? ' · diligence' : ''}`]
+    ['Acquirer', buyer?.name || buyer?.buyer_type || 'Acquirer', `${buyer?.buyer_type || 'Acquirer'} · ${['Registered', 'Profile complete', 'Identity verified', 'Financially verified', 'Qualified'][buyer?.verification_stage ?? 1]}`, `Level ${d.buyer_max_level}${d.buyer_max_level >= 4 ? ' · diligence' : ''}`]
   ];
   return <>
     <div className="grid g-auto-260" style={{ gap: 12 }}>
@@ -152,7 +152,7 @@ async function RoomTab({ d, side, cat }: { d: any; side: string; cat?: string })
   const rows = [...groups.values()].map((vs) => vs.sort((a, b) => b.version - a.version));
   const latestCount = (k: string) => new Set(accessible.filter((x) => x.category === k).map((x) => x.name)).size;
   const locked = lockedCount(c);
-  const unlockHint = d.buyer_max_level < 3 ? 'after the NDA is signed by both parties' : 'when the owner grants due diligence access';
+  const unlockHint = d.buyer_max_level === 0 ? 'if the owner restores your access' : d.buyer_max_level < 3 ? 'after the NDA is signed by both parties' : 'when the owner grants due diligence access';
   const cols = 'minmax(200px,2fr) 60px minmax(110px,1fr) minmax(130px,1fr) minmax(110px,1fr)';
   const docCell = (x: DocRow) => side === 'admin' ? <span>{x.name}</span> : <a href={`/api/documents/${x.id}`} target="_blank" rel="noopener">{x.name}</a>;
   const ai = false; // observations below are computed from the index, not by a model
@@ -160,7 +160,7 @@ async function RoomTab({ d, side, cat }: { d: any; side: string; cat?: string })
     <div className="row" style={{ alignItems: 'flex-start', gap: 24 }}>
       <div className="col gap4" style={{ flex: '1 1 220px', maxWidth: '100%' }}>
         {DOC_CATEGORIES.map((k) => <Link key={k} href={`/deals/${d.id}?tab=room&cat=${k}`} className="row between" style={{ padding: '11px 14px', fontSize: 14, background: k === c ? 'var(--ink)' : 'transparent', color: k === c ? 'var(--paper)' : 'var(--ink)' }}>{k}<span className="xs" style={{ opacity: .75 }}>{latestCount(k)}{lockedCount(k) ? ` + ${lockedCount(k)} locked` : ''}</span></Link>)}
-        <div className="t2" style={{ marginTop: 16, padding: 14, border: '1px solid var(--rule-l)', fontSize: 12.5, lineHeight: 1.7 }}>Views and downloads are logged with the viewer&rsquo;s account. The owner controls each file&rsquo;s permission and can revoke access instantly.</div>
+        <div className="t2" style={{ marginTop: 16, padding: 14, border: '1px solid var(--rule-l)', fontSize: 12.5, lineHeight: 1.7 }}>Views and downloads are logged with the viewer&rsquo;s account. The owner controls each file&rsquo;s permission and can revoke the acquirer&rsquo;s access at any time.</div>
       </div>
       <div className="col gap12" style={{ flex: '999 1 min(100%,520px)', minWidth: 0 }}>
         <div className="table">
@@ -185,6 +185,7 @@ async function RoomTab({ d, side, cat }: { d: any; side: string; cat?: string })
           ))}
           {locked > 0 && <div className="trow muted" style={{ minWidth: 720 }}>{locked} more document{locked > 1 ? 's' : ''} in {c} unlock {unlockHint}.</div>}
         </div>
+        {side === 'owner' && <BuyerAccess dealId={d.id} level={d.buyer_max_level} />}
         {side === 'owner' && <div style={{ maxWidth: 420 }}><DocUpload category={c} dealId={d.id} /></div>}
         <div className="col gap10" style={{ background: 'var(--gold-t)', padding: 20 }}>
           <span className="eyebrow">Data room observations</span>

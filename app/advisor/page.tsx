@@ -5,11 +5,12 @@ import { LENDERS } from '@/lib/constants';
 import { fmtDate, ago } from '@/lib/guard';
 import Shell from '@/components/Shell';
 import SiteHeader from '@/components/SiteHeader';
+import SiteFooter from '@/components/SiteFooter';
 import { TaskList, type TaskRow } from '@/components/owner/OwnerClient';
 import { InviteClient, NoteBox, TakeTask, AdvisorProfile } from '@/components/AdvisorClient';
 import { scopeOf, sharedText, ClientDocs } from './shared';
 
-export const metadata = { title: 'Advisor portal', description: 'Help your clients plan beyond the present. A private portal for CAs, lawyers and advisors to track client succession readiness.', alternates: { canonical: '/advisor' } };
+export const metadata = { title: 'Succession planning portal for CAs and advisors', description: 'A free, private portal for CAs, lawyers and advisors to invite clients to a succession assessment and follow the scores and tasks they choose to share.', alternates: { canonical: '/advisor' } };
 export const dynamic = 'force-dynamic';
 
 /** An advisor counts as verified once admin has listed them in the professional directory under the same mobile or email. */
@@ -139,9 +140,10 @@ function AdvisorLanding({ signedIn }: { signedIn: boolean }) {
           <div className="row gap12"><Link href="/sign-in?role=advisor" className="btn btn-green btn-lg">{signedIn ? 'Switch to advisor sign in' : 'Advisor sign in'} →</Link><Link href="/professionals#join" className="link-u">Apply to the professional directory</Link></div>
         </div>
         <div className="col gap12">
-          {[['Client dashboard', 'Transferability, readiness and independence for every client who shares with you, with the actions that need you.'], ['Neutral invitations', 'Pre-written, neutral wording. Nothing about selling, family or retirement is assumed.'], ['Permissioned access', 'You see only what each owner shares: scores, tasks, documents. Every view is logged in their access history.'], ['Deal coordination', 'When a client opens a deal workspace, you can follow it alongside them.']].map(([h, p]) => <div key={h} className="card col gap6"><span className="serif" style={{ fontSize: 21 }}>{h}</span><span className="t2" style={{ fontSize: 14 }}>{p}</span></div>)}
+          {[['Client dashboard', 'Transferability, readiness and independence for every client who shares with you, with the actions that need you.'], ['Neutral invitations', 'Pre-written, neutral wording. Nothing about selling, family or retirement is assumed.'], ['Permissioned access', 'You see only what each owner shares: scores, tasks, documents. Document views are logged in their access history.'], ['Deal coordination', 'When a client opens a deal workspace, you can follow it alongside them.']].map(([h, p]) => <div key={h} className="card col gap6"><h2 className="serif" style={{ fontSize: 21, fontWeight: 400, margin: 0 }}>{h}</h2><span className="t2" style={{ fontSize: 14 }}>{p}</span></div>)}
         </div>
       </main>
+      <SiteFooter />
     </div>
   );
 }

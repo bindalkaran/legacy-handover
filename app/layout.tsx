@@ -6,7 +6,7 @@ import type { Metadata, Viewport } from 'next';
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://legacyhandover.com'),
   title: { default: 'Legacy Handover | Business succession planning for Indian owners', template: '%s | Legacy Handover' },
-  description: 'A free, private succession assessment for owners of established Indian businesses. See how transferable your business is, which of ten succession paths fit, and what to fix first. No listing. No obligation to sell.',
+  description: 'Free, private succession assessment for owners of established Indian businesses. See how transferable your business is and which of ten paths fit.',
   applicationName: 'Legacy Handover',
   authors: [{ name: 'Karan Bindal' }],
   publisher: 'Bindal Infotech',

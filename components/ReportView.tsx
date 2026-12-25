@@ -3,6 +3,7 @@ import { band } from '@/lib/assessment';
 import { type StoredScore, headline, interpretation, strongest, weakest, TIPS, paths, valueLabel, valueFactors, VALUE_DISCLAIMER, TIMELINE, nextActions } from '@/lib/report';
 import UnlockBlock from './UnlockBlock';
 import PrintButton from './PrintButton';
+import SiteFooter from './SiteFooter';
 
 const col = (v: number) => (v >= 55 ? 'var(--green)' : 'var(--warn)');
 
@@ -32,7 +33,7 @@ export default function ReportView({ s, unlocked, sample, testMode, level = 0 }:
             <span className="pill" style={{ background: 'var(--tint)', color: 'var(--t2)', padding: '6px 12px' }}>{L.industry} · {L.revenue} revenue</span>
             <span className="pill" style={{ background: 'var(--tint)', color: 'var(--t2)', padding: '6px 12px' }}>Data quality: {s.data_quality}</span>
           </div>
-          <h1 className="h1" style={{ fontSize: 'clamp(36px,5vw,60px)', maxWidth: 900 }}>{headline(s.transferability)}</h1>
+          <h1 className="h1" style={{ fontSize: 'clamp(36px,5vw,60px)', maxWidth: 900 }}>{headline(s.transferability, s.independence)}</h1>
           <div className="grid g-auto-420">
             <div className="card col gap10"><span className="xs" style={{ color: 'var(--gold)', fontWeight: 500 }}>Interpretation · {s.narrative ? 'AI-assisted' : 'rules-based summary'}, based on your answers</span><p style={{ margin: 0, fontSize: 16, lineHeight: 1.65 }}>{interpretation(s)}</p></div>
             <div className="panel-tint col gap10"><span className="xs t2" style={{ fontWeight: 500 }}>Facts you supplied</span>
@@ -44,12 +45,13 @@ export default function ReportView({ s, unlocked, sample, testMode, level = 0 }:
         </section>
 
         <section className="grid g-auto-260">
-          {([['Transferability', s.transferability, 'Could this business operate under a new owner?'], ['Succession Readiness', s.readiness, 'How prepared are you and the business for an actual transition?'], ['Business Independence', s.independence, 'How well could the business run without you?']] as const).map(([t, v, qq]) => (
+          {([['Transferability', s.transferability, 'Could this business operate under a new owner?', 'Nine weighted components, listed below'], ['Succession Readiness', s.readiness, 'How prepared are you and the business for an actual transition?', 'Your plans 20% · successor 20% · financial quality, legal readiness, documentation and management depth 15% each'], ['Business Independence', s.independence, 'How well could the business run without you?', 'Owner independence 60% · management depth 25% · operations 15%']] as const).map(([t, v, qq, how]) => (
             <div key={t} className="card col gap14" style={{ padding: 26 }}>
               <div className="row between"><span style={{ fontWeight: 600, fontSize: 15 }}>{t}</span><span className={'pill ' + (v >= 55 ? 'p-green' : 'p-warn')}>{band(v)}</span></div>
               <div className="row" style={{ alignItems: 'baseline', gap: 6 }}><span className="big tab" style={{ fontSize: 64, color: col(v) }}>{v}</span><span className="muted" style={{ fontSize: 15 }}>/ 100</span></div>
               <div className={'bar' + (v < 55 ? ' warn' : '')} style={{ height: 6 }}><i style={{ width: v + '%' }} /></div>
               <span className="t2" style={{ fontSize: 14 }}>{qq}</span>
+              <span className="xs muted rule-tl" style={{ paddingTop: 10, marginTop: 'auto', lineHeight: 1.5 }}>{how}</span>
             </div>
           ))}
         </section>
@@ -123,6 +125,7 @@ export default function ReportView({ s, unlocked, sample, testMode, level = 0 }:
           </section>
         </>}
       </main>
+      {sample && <SiteFooter />}
     </div>
   );
 }

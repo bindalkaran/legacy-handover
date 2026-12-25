@@ -3,6 +3,8 @@ import { useState, useTransition } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Photo from '@/components/Photo';
+import SiteHeader from '@/components/SiteHeader';
+import SiteFooter from '@/components/SiteFooter';
 import OtpForm from '@/components/OtpForm';
 import { saveBuyerProfile, requestAccess, saveSearch } from '@/app/actions/buyer';
 
@@ -62,7 +64,7 @@ export default function AcquireClient({ listings, signedIn, hasProfile, requeste
       const rr = await requestAccess(reg.target.id);
       if (rr.ok) { setDone([...done, reg.target.id]); setMsg(`Your access request for “${rr.title}” has been sent. It appears in the owner’s dashboard, and they decide whether to share more.`); }
       else setMsg(('error' in rr && rr.error) || 'Profile created.');
-    } else setMsg('We’ll match you with opportunities that fit. Complete verification to request access to details.');
+    } else setMsg('New profiles that fit your criteria will show in your dashboard. Owners see how far we have verified you, so expect a call from our team.');
     setReg({ step: 9 });
     router.refresh();
   });
@@ -71,32 +73,27 @@ export default function AcquireClient({ listings, signedIn, hasProfile, requeste
   const cur = step < 3 ? F[step] : null;
   return (
     <div style={{ minHeight: '100vh' }}>
-      <header style={{ position: 'sticky', top: 0, zIndex: 5, background: 'var(--paper)', borderBottom: '1px solid var(--ink)' }}>
-        <div className="wrap row between" style={{ padding: '16px 32px', gap: 24 }}>
-          <Link href="/" className="serif" style={{ fontSize: 23 }}>Legacy <em style={{ color: 'var(--green)' }}>Handover</em></Link>
-          <nav className="row" style={{ gap: 24, fontSize: 13.5 }}><Link href="/">For owners</Link><Link href="/acquire" className="link-u">For acquirers</Link>{signedIn ? <form action="/api/sign-out" method="post" style={{ display: 'inline' }}><button className="linkbtn" style={{ fontSize: 13.5 }}>Sign out</button></form> : <Link href="/sign-in?role=buyer">Sign in</Link>}</nav>
-          {profile ? <Link href="/acquirer" className="btn btn-green btn-sm">My acquirer dashboard</Link> : <button className="btn btn-green btn-sm" onClick={() => setReg({ step: 0 })}>Create acquirer profile</button>}
-        </div>
-      </header>
+      <SiteHeader active="For acquirers" />
 
       <section className="wrap grid g-auto-420" style={{ paddingTop: 72, paddingBottom: 48, gap: 48, alignItems: 'end' }}>
         <h1 className="h1" style={{ fontSize: 'clamp(38px,5vw,64px)' }}>Don&rsquo;t start from zero. <em style={{ color: 'var(--green)' }}>Take a legacy forward.</em></h1>
         <div className="col gap16">
-          <p className="t2" style={{ margin: 0, fontSize: 17, lineHeight: 1.6 }}>Established, profitable businesses whose owners are planning their next chapter. Every profile is reviewed. Details unlock as you&rsquo;re verified and the owner approves.</p>
-          <div className="row gap6" style={{ fontSize: 12.5 }}>{['Browse', 'Profile', 'Verified', 'Owner approves', 'NDA & data room'].map((t, i) => <span key={t} style={{ padding: '6px 12px', background: i === 0 || (profile && i < 2) ? 'var(--green)' : 'var(--tint)', color: i === 0 || (profile && i < 2) ? 'var(--paper)' : 'var(--t2)' }}>{t}</span>)}</div>
+          <p className="t2" style={{ margin: 0, fontSize: 17, lineHeight: 1.6 }}>Established Indian businesses whose owners are planning their next chapter. We review every profile before it is published. Details open when the owner approves your request and you both accept an NDA.</p>
+          <div className="row gap6" style={{ fontSize: 12.5 }}>{['Browse', 'Profile', 'Request', 'Owner approves', 'NDA & data room'].map((t, i) => <span key={t} style={{ padding: '6px 12px', background: i === 0 || (profile && i < 2) ? 'var(--green)' : 'var(--tint)', color: i === 0 || (profile && i < 2) ? 'var(--paper)' : 'var(--t2)' }}>{t}</span>)}</div>
+          <div className="row gap16">{profile ? <Link href="/acquirer" className="btn btn-green">My acquirer dashboard</Link> : <button className="btn btn-green" onClick={() => setReg({ step: 0 })}>Create acquirer profile</button>}{!signedIn && <Link href="/sign-in?role=buyer" className="link-u" style={{ fontSize: 14.5 }}>Already registered? Sign in</Link>}</div>
         </div>
       </section>
 
       <section className="wrap col gap20" style={{ paddingBottom: 96 }}>
-        <div className="row gap8" style={{ padding: 12, background: 'var(--tint)' }}>
+        {listings.length > 0 && <div className="row gap8" style={{ padding: 12, background: 'var(--tint)' }}>
           {inds.map((c) => <button key={c} onClick={() => setInd(c)} style={{ fontSize: 13.5, padding: '9px 15px', border: 0, background: ind === c ? 'var(--ink)' : 'var(--paper)', color: ind === c ? 'var(--paper)' : 'var(--t2)' }}>{c}</button>)}
           <button onClick={() => setIntl(!intl)} style={{ fontSize: 13.5, padding: '9px 15px', border: '1px solid var(--ink)', background: intl ? 'var(--ink)' : 'transparent', color: intl ? 'var(--paper)' : 'var(--ink)' }}>Open to international buyers</button>
           <span className="t2" style={{ marginLeft: 'auto', fontSize: 13, paddingRight: 8 }}>{list.length} reviewed opportunities · identities protected</span>
           <button className="btn btn-sm" onClick={doSave} disabled={p || saved}>{saved ? 'Search saved ✓' : 'Save this search'}</button>
-        </div>
+        </div>}
         {listings.length === 0 && (
           <div className="card col gap10" style={{ maxWidth: 760 }}>
-            <span className="serif" style={{ fontSize: 24 }}>No businesses are open to acquirers yet.</span>
+            <h2 className="serif" style={{ fontSize: 24, fontWeight: 400, margin: 0 }}>No businesses are open to acquirers yet.</h2>
             <span className="t2" style={{ fontSize: 15.5, lineHeight: 1.6 }}>A profile appears here only after an owner chooses to share an anonymous summary and our team reviews it. Create your acquirer profile now and new opportunities that match it will show in your acquirer dashboard.</span>
           </div>
         )}
@@ -127,10 +124,12 @@ export default function AcquireClient({ listings, signedIn, hasProfile, requeste
       <section style={{ background: 'var(--green)', color: 'var(--paper)' }}>
         <div className="wrap grid g-auto-420" style={{ paddingTop: 80, paddingBottom: 80, gap: 40, alignItems: 'center' }}>
           <div className="col gap14"><span className="small" style={{ color: 'var(--gold-d)' }}>Future Successor Network</span><h2 className="h2" style={{ fontSize: 'clamp(28px,3.4vw,42px)', lineHeight: 1.1 }}>&ldquo;I want to acquire and operate an established business within the next 24 months.&rdquo;</h2></div>
-          <div className="col gap14"><p style={{ margin: 0, fontSize: 15.5, color: '#C9D3CC' }}>Senior managers, NRI entrepreneurs, operators and management teams: register your intent once. We&rsquo;ll match you as owners become ready, often before anything is listed.</p>
+          <div className="col gap14"><p style={{ margin: 0, fontSize: 15.5, color: '#C9D3CC' }}>Senior managers, NRI entrepreneurs, operators and management teams: register your intent once. As owners publish profiles, the ones that fit your criteria show in your dashboard.</p>
             <button className="btn btn-paper btn-lg" style={{ alignSelf: 'flex-start' }} onClick={() => (profile ? router.push('/acquirer') : setReg({ step: 0 }))}>Join the network →</button></div>
         </div>
       </section>
+
+      <SiteFooter />
 
       {reg && (
         <div role="dialog" aria-modal="true" style={{ position: 'fixed', inset: 0, background: 'rgba(28,27,25,.45)', display: 'grid', placeItems: 'center', padding: 20, zIndex: 40 }}>
@@ -162,7 +161,7 @@ export default function AcquireClient({ listings, signedIn, hasProfile, requeste
             {step === 9 && (
               <div className="col gap14">
                 <p className="t2" style={{ margin: 0, fontSize: 15 }}>{msg}</p>
-                {profile && <div className="col gap8" style={{ fontSize: 14 }}><span className="row gap10"><span style={{ color: 'var(--green)' }}>✓</span>Profile complete</span><span className="row gap10 muted"><span>○</span>Identity verification · our team reaches out</span><span className="row gap10 muted"><span>○</span>Owner review · typically 3–5 working days</span></div>}
+                {profile && <div className="col gap8" style={{ fontSize: 14 }}><span className="row gap10"><span style={{ color: 'var(--green)' }}>✓</span>Profile complete</span><span className="row gap10 muted"><span>○</span>Identity verification · our team reaches out</span><span className="row gap10 muted"><span>○</span>Owner review · the owner decides whether to share more</span></div>}
                 <div className="row gap12"><button className="btn btn-green" onClick={() => setReg(null)}>Continue browsing</button>{profile && <Link href="/acquirer" className="link-u">Go to my acquirer dashboard →</Link>}</div>
               </div>
             )}

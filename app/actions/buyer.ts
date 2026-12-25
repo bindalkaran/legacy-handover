@@ -29,7 +29,7 @@ export async function requestAccess(listingId: string, message?: string) {
   if (l.is_sample) return { ok: false as const, error: 'This is a sample listing used to illustrate the marketplace. Requests open on live profiles.' };
   if (l.owner_id === u.id) return { ok: false as const, error: 'This is your own business.' };
   await q(`INSERT INTO access_requests (listing_id, buyer_id, message) VALUES ($1,$2,$3) ON CONFLICT (listing_id, buyer_id) DO NOTHING`, [listingId, u.id, (message || '').slice(0, 500) || null]);
-  await audit({ actorId: u.id, businessId: l.business_id, action: 'A qualified acquirer requested access', kind: 'Request' });
+  await audit({ actorId: u.id, businessId: l.business_id, action: 'An acquirer requested access', kind: 'Request' });
   await track('access_requested', u.id);
   revalidatePath('/acquirer');
   return { ok: true as const, title: l.title as string };

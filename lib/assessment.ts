@@ -27,7 +27,7 @@ export const STEPS: Step[] = [
     { id: 'timeline', label: 'When would you ideally like to reduce your involvement?', options: ['Within 1 year', '1–3 years', '3–5 years', '5+ years', 'Not sure yet'] },
     { id: 'future', label: 'After the transition, how involved would you like to be?', options: ['Fully step away', 'Advisory role', 'Part-time', 'Stay involved'] },
     { id: 'exitType', label: 'Are you thinking of a full or partial transition?', options: ['Full', 'Partial', 'Undecided'] },
-    { id: 'discussed', label: 'Have you discussed succession with family or partners?', options: ['In detail', 'Briefly', 'Not yet'], why: 'This tells us how far along the conversation is. It doesn’t affect your business scores.' }
+    { id: 'discussed', label: 'Have you discussed succession with family or partners?', options: ['In detail', 'Briefly', 'Not yet'], why: 'This tells us how far along the conversation is. It counts a little towards Succession Readiness, and not towards the other two scores.' }
   ] },
   { key: 'Business', title: 'Tell us about the business.', intro: 'Ranges are enough. We use them to estimate transferability and an indicative value.', questions: [
     { id: 'industry', label: 'Industry', options: ['Manufacturing', 'Distribution', 'Wholesale', 'B2B services', 'Specialty retail', 'Other'] },
@@ -43,13 +43,13 @@ export const STEPS: Step[] = [
     { id: 'owners', label: 'Ownership', options: ['Solely me', 'Me and family', 'Partners', 'Multiple shareholders'] },
     { id: 'agreement', label: 'Is there a shareholder or partnership agreement?', options: Y, optional: true }
   ] },
-  { key: 'Successor', title: 'Is there someone who could take over?', intro: 'Many owners aren’t sure. That’s exactly what we help with.', questions: [
+  { key: 'Successor', title: 'Is there someone who could take over?', intro: 'Not sure is a fine answer. The report covers paths with and without a successor.', questions: [
     { id: 'hasSucc', label: 'Is there a possible successor?', options: ['Yes', 'Possibly', 'No'] },
     { id: 'succWho', label: 'Who is it most likely to be?', options: ['Family member', 'Manager', 'Employee', 'Partner', 'External'], showIf: hasSuccessor },
     { id: 'succInterest', label: 'Are they interested in taking over?', options: ['Clearly yes', 'Maybe', 'Unclear'], showIf: hasSuccessor },
     { id: 'succReady', label: 'Are they currently involved and being prepared?', options: ['Actively', 'Somewhat', 'Not yet'], showIf: hasSuccessor }
   ] },
-  { key: 'Your role', title: 'Who handles what today?', intro: 'The heart of transferability. Be honest; most owners find this eye-opening.', questions: [
+  { key: 'Your role', title: 'Who handles what today?', intro: 'The heart of transferability. Answer for how things work today, not how you would like them to.', questions: [
     { id: 'd_sales', label: 'Sales & key customer relationships', options: DEP },
     { id: 'd_suppliers', label: 'Supplier relationships', options: DEP },
     { id: 'd_banking', label: 'Banking & finance', options: DEP },
@@ -64,7 +64,7 @@ export const STEPS: Step[] = [
     { id: 'contracts', label: 'Are major customers under written contracts?', options: ['Mostly no', 'Some', 'Mostly yes'] },
     { id: 'topSupp', label: 'How hard would it be to replace your main supplier?', options: ['Very hard', 'Manageable', 'Easy'] }
   ] },
-  { key: 'Team', title: 'Your management team.', intro: 'A capable second line is the biggest lever on succession readiness.', questions: [
+  { key: 'Team', title: 'Your management team.', intro: 'A capable second line counts towards all three scores.', questions: [
     { id: 'managers', label: 'People who can make decisions without you', options: ['None', '1', '2–3', '4+'] },
     { id: 'secondLine', label: 'Is there a clear second-in-command?', options: ['No', 'Informally', 'Yes'] },
     { id: 'sops', label: 'Are key processes documented (SOPs)?', options: ['Not really', 'Some', 'Most'] },

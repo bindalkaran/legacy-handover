@@ -5,10 +5,14 @@ import SiteFooter from '@/components/SiteFooter';
 import Photo from '@/components/Photo';
 import CallbackForm from '@/components/CallbackForm';
 import { offersJsonLd, JsonLd } from '@/lib/seo';
+import { SAMPLE } from '@/lib/sample';
+import { headline, paths, valueLabel } from '@/lib/report';
 
-export const metadata = { alternates: { canonical: '/' } };
+export const metadata = { title: { absolute: 'Business Succession Planning in India | Legacy Handover' }, description: 'Free, private succession assessment for owners of established Indian businesses. See how transferable your business is and which of ten paths fit.', alternates: { canonical: '/' } };
 
-const LEVELS = [['0', 'Private', 'Only you and advisors you invite', 'Default'], ['1', 'Anonymous', 'General details, no name, no location', 'You approve'], ['2', 'Verified buyer', 'More detail for qualified buyers only', 'You approve'], ['3', 'Under NDA', 'Sensitive information after a signed NDA', 'You approve'], ['4', 'Due diligence', 'Full data room, logged and revocable', 'You approve']];
+const SAMPLE_PATHS = paths(SAMPLE).filter((p) => ['Family succession', 'Management buyout', 'Prepare first', 'Partial sale'].includes(p.t));
+
+const LEVELS = [['0', 'Private', 'Only you and advisors you invite', 'Default'], ['1', 'Anonymous', 'Industry, state and size band on our acquirer page. No name or address', 'You choose'], ['2', 'Approved buyer', 'More detail for acquirers you approve one by one', 'You approve'], ['3', 'Under NDA', 'Sensitive information after a signed NDA', 'You approve'], ['4', 'Due diligence', 'Full data room, logged and revocable', 'You approve']];
 
 const STORIES = [
   { img: '/images/story-family.jpg', ph: 'A father and daughter walking through the factory gate', path: 'Family succession', q: 'A daughter is open to taking over but wants to know what she is inheriting. A dated plan and three scores give the family something to discuss besides feelings.', who: 'Example scenario' },
@@ -22,7 +26,7 @@ const PLANS = [
   { name: 'Readiness Program', tag: 'Quoted after a call', price: '₹25k–75k', desc: 'Guided preparation over 12 to 36 months, with your advisors in the loop. Typical range; your quote depends on scope, and it is billed under a written engagement, not on this website.', items: ['Everything in Report', 'Financial & documentation preparation', 'Advisor coordination', 'Quarterly progress reviews'], cta: 'Request a call', href: '#callback', hi: false }
 ];
 
-const HOW = [['7 min', 'Answer privately', 'About 40 questions on your role, team, customers and records. “I don’t know” is a valid answer.'], ['Instant', 'See three scores, with reasons', 'Transferability, Succession Readiness, Business Independence. Calculated by fixed, published rules, never by AI, with every component shown.'], ['Same day', 'Compare ten paths honestly', 'Family, management buyout, external buyer, gradual retirement, preparing first and more. How each fits, and why, in the Detailed Report.'], ['2–5 yrs', 'Prepare at your pace', 'A prioritised plan, a dashboard, and room for your CA and lawyer. Nothing goes public unless you say so.']];
+const HOW = [['7 min', 'Answer privately', 'About 40 questions on your role, team, customers and records. “I don’t know” is a valid answer.'], ['Instant', 'See three scores, with reasons', 'Transferability, Succession Readiness, Business Independence. Calculated by fixed, published rules, never by AI.'], ['Same visit', 'Compare ten paths honestly', 'Family, management buyout, external buyer, gradual retirement, preparing first and more. How each fits, and why, in the Detailed Report.'], ['2–5 yrs', 'Prepare at your pace', 'A prioritised plan, a dashboard, and room for your CA and lawyer. Nothing goes public unless you say so.']];
 
 export default function Home() {
   return (
@@ -48,28 +52,28 @@ export default function Home() {
               <Link href="/assessment" className="btn btn-green btn-lg">Check my succession readiness <span>→</span></Link>
               <Link href="#sample" className="link-u" style={{ fontSize: 15 }}>See a sample report</Link>
             </div>
-            <div className="trust small muted"><span>Free to start</span><span>Private by default</span><span>No obligation to sell</span></div>
+            <div className="trust small muted"><span>Free</span><span>Private by default</span><span>No obligation to sell</span></div>
           </div>
         </div>
         <div className="col" style={{ minHeight: 520 }}>
           <Photo src="/images/hero-owner.jpg" priority position="center 30%" caption="An owner on the factory floor, looking at his team" style={{ flex: 1, minHeight: 460 }} />
           <div className="hero-cap row between rule-t" style={{ fontSize: 13 }}>
-            <span className="serif" style={{ fontStyle: 'italic', fontSize: 15 }}>&ldquo;Not planning to sell. Planning to stop worrying.&rdquo;</span>
-            <span className="muted">Why most owners start</span>
+            <span className="serif" style={{ fontStyle: 'italic', fontSize: 15 }}>Not planning to sell. Planning ahead.</span>
+            <span className="muted">A good enough reason to start</span>
           </div>
         </div>
       </section>
 
       <section style={{ background: 'var(--tint)', borderBottom: '1px solid var(--ink)' }}>
         <div className="wrap grid g-auto-300" style={{ gap: 0 }}>
-          {[['Unlike a listing site', 'Marketplaces start by asking your price. We start by asking whether the business can run without you.'], ['Nothing visible by default', 'Listings go public on day one. Here, buyers see nothing until you approve each level yourself.'], ['Selling is one of ten outcomes', 'Family, management, gradual retirement, preparing first. Each assessed honestly, none pushed.']].map(([h, p], i) => (
+          {[['Unlike a listing site', 'Marketplaces start by asking your price. We start by asking whether the business can run without you.'], ['Nothing visible by default', 'Listings go public on day one. Here, buyers see nothing until you choose to share.'], ['Selling is one of ten outcomes', 'Family, management, gradual retirement, preparing first. Each assessed honestly, none pushed.']].map(([h, p], i) => (
             <div key={h} className={'pos-cell col gap8' + (i ? ' pos-next' : '')}><span className="eyebrow">{h}</span><span style={{ fontSize: 15 }}>{p}</span></div>
           ))}
         </div>
       </section>
 
       <section className="wrap" style={{ paddingTop: 88, paddingBottom: 88 }}>
-        <h2 className="h2" style={{ maxWidth: 760 }}>Every owner eventually has to answer these. Most answer them too late.</h2>
+        <h2 className="h2" style={{ maxWidth: 760 }}>Every owner eventually has to answer these. It helps to start early.</h2>
         <div className="grid g-auto-260" style={{ columnGap: 32, marginTop: 40 }}>
           {[['What happens to my business when I step away?', 'Family may not want it. A buyer may not exist yet. Doing nothing is also a decision.'], ['How ready is it for someone else to run?', 'If customers, suppliers and the bank all call you, the business is you. That’s fixable, given time.'], ['Who takes it forward if my plan falls through?', 'A second path, whether management, a strategic acquirer or an operator, protects employees and value.']].map(([h, p], i) => (
             <div key={h} className="col gap14 rule-t" style={{ padding: '28px 0' }}>
@@ -99,25 +103,25 @@ export default function Home() {
       <section id="sample" className="wrap grid g-auto-420" style={{ paddingTop: 96, paddingBottom: 96, gap: 64, alignItems: 'start' }}>
         <div className="col gap20" style={{ position: 'sticky', top: 32 }}>
           <h2 className="h2">A report your CA would respect and your family could read.</h2>
-          <p className="t2" style={{ fontSize: 16, margin: 0 }}>Facts you supplied are always separated from interpretation. Every score shows its components and weights. Indicative value shows the factors, not just a number.</p>
+          <p className="t2" style={{ fontSize: 16, margin: 0 }}>Facts you supplied are always separated from interpretation. Every score shows how it is weighted. Indicative value shows the factors, not just a number.</p>
           <Link href="/report/sample" className="btn btn-ghost" style={{ alignSelf: 'flex-start' }}>Open the full sample report →</Link>
         </div>
         <div className="card col gap24" style={{ padding: 36, boxShadow: '12px 12px 0 #E6DFD0' }}>
-          <div className="row between xs muted rule-b" style={{ paddingBottom: 12 }}><span style={{ letterSpacing: '.12em', textTransform: 'uppercase' }}>Succession report · sample</span><span>Distribution · Rajasthan · 18 yrs</span></div>
-          <p className="serif" style={{ fontSize: 24, lineHeight: 1.3, margin: 0, fontWeight: 300 }}>Your business looks transferable. The next step is making it independent of you.</p>
+          <div className="row between xs muted rule-b" style={{ paddingBottom: 12 }}><span style={{ letterSpacing: '.12em', textTransform: 'uppercase' }}>Succession report · sample</span><span>{SAMPLE.labels.industry} · {SAMPLE.labels.years} yrs</span></div>
+          <p className="serif" style={{ fontSize: 24, lineHeight: 1.3, margin: 0, fontWeight: 300 }}>{headline(SAMPLE.transferability, SAMPLE.independence)}</p>
           <div className="grid" style={{ gridTemplateColumns: 'repeat(3,1fr)', gap: 0, borderTop: '1px solid var(--rule-l)', borderBottom: '1px solid var(--rule-l)' }}>
-            {[['Transferability', 74], ['Readiness', 62], ['Independence', 48]].map(([k, v], i) => (
+            {[['Transferability', SAMPLE.transferability], ['Readiness', SAMPLE.readiness], ['Independence', SAMPLE.independence]].map(([k, v], i) => (
               <div key={k} className="col gap6" style={{ padding: '18px 16px', borderLeft: i ? '1px solid var(--rule-l)' : 0, paddingLeft: i ? 16 : 0 }}>
                 <span className="xs muted">{k}</span><span className="big" style={{ fontSize: 48, color: Number(v) < 55 ? 'var(--warn)' : undefined }}>{v}</span>
               </div>
             ))}
           </div>
           <div className="col gap10" style={{ fontSize: 14.5 }}>
-            {[['Family succession', 'High fit'], ['Gradual retirement', 'High fit'], ['Management buyout', 'Medium fit'], ['External entrepreneur', 'Medium fit']].map(([k, v]) => (
+            {SAMPLE_PATHS.map(({ t: k, fit: v }) => (
               <div key={k} className="row between"><span>{k}</span><span style={{ color: v === 'High fit' ? 'var(--green)' : 'var(--gold)' }}>{v}</span></div>
             ))}
           </div>
-          <div className="row between rule-t" style={{ paddingTop: 16, alignItems: 'baseline' }}><span className="small muted">Indicative enterprise value</span><span className="serif" style={{ fontSize: 28 }}>₹5.5 – 6.8 Cr</span></div>
+          <div className="row between rule-t" style={{ paddingTop: 16, alignItems: 'baseline' }}><span className="small muted">Indicative enterprise value</span><span className="serif" style={{ fontSize: 28 }}>{valueLabel(SAMPLE)}</span></div>
         </div>
       </section>
 
@@ -152,7 +156,7 @@ export default function Home() {
         <div className="wrap grid g-auto-420" style={{ paddingTop: 88, paddingBottom: 88, gap: 64 }}>
           <div className="col gap20">
             <h2 className="h2">Your staff, customers and competitors learn nothing unless you decide otherwise.</h2>
-            <p style={{ fontSize: 16, color: 'var(--on-green)', margin: 0 }}>Everything starts at Level 0. Each step up is your explicit approval. Every view, download and access grant is logged and revocable.</p>
+            <p style={{ fontSize: 16, color: 'var(--on-green)', margin: 0 }}>Everything starts at Level 0. Each step up is your explicit approval. Document views, downloads and access grants are logged, and you can revoke access at any time.</p>
           </div>
           <div className="col">
             {LEVELS.map((l) => (

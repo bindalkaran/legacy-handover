@@ -5,8 +5,8 @@ import { FAQ, FAQ_FLAT } from '@/lib/faq';
 import { faqJsonLd, breadcrumbJsonLd, JsonLd } from '@/lib/seo';
 
 export const metadata = {
-  title: 'Questions answered',
-  description: 'How the Legacy Handover succession assessment works, how the three scores are calculated, what the free Detailed Report includes, privacy, and the main succession options for Indian family businesses.',
+  title: 'Business succession questions answered',
+  description: 'How the free succession assessment works, how scores are calculated, what the report includes, privacy, and succession options for Indian businesses.',
   alternates: { canonical: '/faq' }
 };
 

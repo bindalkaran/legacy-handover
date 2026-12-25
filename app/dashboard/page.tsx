@@ -201,12 +201,12 @@ async function OpportunitiesView({ b, requests, deals }: { b: any; requests: any
   return (
     <div className="grid g-auto-420" style={{ gap: 24, alignItems: 'start' }}>
       <div className="col gap12">
-        <div className="notice">Nothing is visible to acquirers until your profile is submitted, reviewed by our team, and your visibility is Level 1 or higher. You approve every request individually.</div>
+        <div className="notice">Nothing is visible to acquirers until your profile is submitted, reviewed by our team, and your visibility is Level 1 or higher. The reviewed anonymous summary then appears on our public acquirer page. You approve every request individually.</div>
         <ListingForm listing={listing} defaults={{ industry: b.industry || '', years: b.years_band ? b.years_band + ' yrs' : '', location: b.state || '' }} />
       </div>
       <div className="col gap12">
         <span className="eyebrow">Access requests</span>
-        {requests.length === 0 && <div className="card small muted">No pending requests. When a verified acquirer asks to learn more, you&rsquo;ll see who they are here and decide.</div>}
+        {requests.length === 0 && <div className="card small muted">No pending requests. When an acquirer asks to learn more, you&rsquo;ll see their profile and how far we have verified them, and decide.</div>}
         {requests.map((r) => (
           <div key={r.id} className="card col gap10">
             <div className="row between"><span className="serif" style={{ fontSize: 20 }}>{r.buyer_type || 'Acquirer'}</span><span className="xs muted">{ago(r.created_at)}</span></div>
